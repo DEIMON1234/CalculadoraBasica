@@ -1,0 +1,168 @@
+body { 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  animation: fadeIn 1s ease-in-out;
+}
+
+.calculadora {
+  background: #121212;
+  padding: 40px;
+  border-radius: 25px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: slideUp 0.8s ease-in-out;
+  max-width: 400px;
+  width: 90%;
+}
+
+#pantalla {
+  width: 100%;
+  height: 70px;
+  margin-bottom: 25px;
+  font-size: 2rem;
+  text-align: right;
+  border: none;
+  border-radius: 12px;
+  padding: 15px;
+  background: #1e1e1e;
+  color: #fff;
+  outline: none;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+#pantalla::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.botones {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
+  gap: 15px;
+  justify-content: center;
+  width: 100%;
+}
+
+button {
+  height: 70px;
+  font-size: 1.3rem;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  background: #2c2c2c;
+  color: #fff;
+  font-weight: bold;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  transition: transform 0.15s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+/* Hover */
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+}
+
+/* Ripple effect */
+button::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  width: 5px;
+  height: 5px;
+  background: rgba(255,255,255,0.4);
+  top: 50%;
+  left: 50%;
+  pointer-events: none;
+  transform: scale(0);
+  opacity: 0;
+  transition: transform 0.5s ease, opacity 1s ease;
+}
+
+button:active::after {
+  transform: scale(15);
+  opacity: 1;
+  transition: transform 0.5s ease, opacity 0.8s ease;
+}
+
+/* Colores especiales estilo Material */
+button:nth-child(1), 
+button:nth-child(2) {
+  background: #e53935; /* Rojo */
+}
+
+button:nth-child(3), 
+button:nth-child(4), 
+button:nth-child(8), 
+button:nth-child(12) {
+  background: #1e88e5; /* Azul */
+}
+
+button:nth-child(16) {
+  background: #43a047; /* Verde */
+}
+
+.cero {
+  grid-column: span 2;
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(50px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* 📱 Responsive */
+@media (max-width: 768px) {
+  .botones {
+    gap: 12px;
+  }
+
+  button {
+    height: 60px;
+    font-size: 1.1rem;
+  }
+
+  #pantalla {
+    height: 55px;
+    font-size: 1.7rem;
+  }
+
+  .calculadora {
+    padding: 25px;
+  }
+}
+
+@media (max-width: 480px) {
+  .botones {
+    gap: 8px;
+  }
+
+  button {
+    height: 55px;
+    font-size: 1rem;
+    border-radius: 8px;
+  }
+
+  #pantalla {
+    height: 50px;
+    font-size: 1.4rem;
+  }
+
+  .calculadora {
+    padding: 20px;
+    border-radius: 15px;
+  }
+}
